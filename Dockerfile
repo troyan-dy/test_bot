@@ -1,9 +1,12 @@
-FROM python:3.14
-EXPOSE 8000
+FROM python:3.14-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app app
-COPY requirements.txt requirements.txt
 
-RUN pip install -r requirements.txt
+EXPOSE 8000
 
-CMD uvicorn app.app:app
+CMD ["uvicorn", "app.app:app", "--host", "0.0.0.0", "--port", "8000"]
